@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唐人街探案系列 | CRIMASTER 偵探檔案庫</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        display: ['"Oswald"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        chinatown: {
+                            dark: '#09090b',
+                            card: '#141418',
+                            red: '#dc2626',
+                            gold: '#f59e0b',
+                            neon: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-chinatown-dark text-zinc-100 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden">
+
+    <!-- 導覽列 -->
+    <nav class="fixed top-0 w-full z-50 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-600 to-amber-500 flex items-center justify-center text-white font-display font-bold text-xl shadow-lg shadow-red-600/30 group-hover:scale-105 transition">
+                        Q
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-wider text-white">唐人街探案</span>
+                        <span class="hidden sm:inline-block text-xs text-amber-400 font-display tracking-widest ml-2 border border-amber-500/40 px-1.5 py-0.5 rounded">CRIMASTER</span>
+                    </div>
+                </a>
+
+                <!-- 桌面版選單 -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#movies" class="text-zinc-300 hover:text-amber-400 transition">系列電影檔案</a>
+                    <a href="#foreshadowing" class="text-zinc-300 hover:text-red-500 transition flex items-center gap-1">
+                        <i class="fa-solid fa-magnifying-glass text-xs text-red-500"></i> 伏筆與彩蛋
+                    </a>
+                    <a href="#cast" class="text-zinc-300 hover:text-amber-400 transition">核心偵探陣容</a>
+                    <a href="#crimaster" class="text-zinc-300 hover:text-amber-400 transition">偵探排行榜</a>
+                </div>
+
+                <!-- 手機版選單按鈕 -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-900 border-b border-zinc-800 px-4 pt-2 pb-4 space-y-2">
+            <a href="#movies" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-200 hover:bg-zinc-800">系列電影檔案</a>
+            <a href="#foreshadowing" class="block px-3 py-2 rounded-lg text-base font-medium text-red-400 hover:bg-zinc-800">伏筆與彩蛋解析</a>
+            <a href="#cast" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-200 hover:bg-zinc-800">核心偵探陣容</a>
+            <a href="#crimaster" class="block px-3 py-2 rounded-lg text-base font-medium text-zinc-200 hover:bg-zinc-800">偵探排行榜</a>
+        </div>
+    </nav>
+
+    <!-- 主視覺 Hero Section -->
+    <section id="hero" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- 背景光暈與網格裝飾 -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-20 left-1/4 w-96 h-96 bg-red-600/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-medium mb-6 shadow-md">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                <span>陳思誠執導・亞洲原創偵探宇宙</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-6 leading-tight">
+                每一個微笑背後，<br class="sm:hidden">都藏著<span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-amber-400 to-red-500">另一個真相</span>
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-zinc-400 text-base sm:text-lg mb-10 leading-relaxed">
+                從曼谷的黃金失竊案、紐約的五行連環殺人、東京的密室謎團，再到1900年的舊金山唐人街。跟隨唐仁與秦風的腳步，解開隱藏在「CRIMASTER 世界名偵探排行榜」背後的終極組織「Q」之謎。
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#movies" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold shadow-lg shadow-red-600/30 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-film"></i> 探索全系列電影
+                </a>
+                <a href="#foreshadowing" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-amber-400 font-bold transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-eye"></i> 檢視燒腦伏筆檔案
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 系列電影各集介紹區塊 -->
+    <section id="movies" class="py-16 bg-zinc-950/60 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-amber-500 font-display tracking-widest text-sm uppercase">CASE ARCHIVES</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">系列電影檔案與預告</h2>
+                </div>
+                <!-- 集數切換標籤 -->
+                <div id="movie-tabs" class="flex flex-wrap gap-2">
+                    <!-- 由 JavaScript 動態生成按鈕 -->
+                </div>
+            </div>
+
+            <!-- 電影詳細資訊展示卡片 -->
+            <div id="movie-detail-container" class="bg-chinatown-card border border-zinc-800 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-2xl transition-all duration-300">
+                <!-- 內容將透過 JS 動態渲染 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 伏筆與彩蛋解析專區 (影片、照片、說明) -->
+    <section id="foreshadowing" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="px-3 py-1 rounded-full bg-red-950/80 border border-red-700/50 text-red-400 text-xs font-bold tracking-wider">
+                    SPOILER & CLUES・高能劇透警告
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-4">經典伏筆與隱藏線索</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    《唐人街探案》最迷人之處在於「草蛇灰線，伏脈千里」。點擊下方線索卡片，可檢視關鍵畫面對比、片段解析以及背後隱藏的深層含義。
+                </p>
+
+                <!-- 篩選器 -->
+                <div class="flex flex-wrap justify-center gap-2 mt-6" id="clue-filters">
+                    <button data-filter="all" class="clue-filter-btn active px-4 py-2 rounded-xl text-sm font-medium bg-amber-500 text-zinc-950 font-bold transition">全部線索</button>
+                    <button data-filter="1" class="clue-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition">唐探 1 (思諾)</button>
+                    <button data-filter="2" class="clue-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition">唐探 2 (宋義/Q)</button>
+                    <button data-filter="3" class="clue-filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800 transition">唐探 3 (圓桌會議)</button>
+                </div>
+            </div>
+
+            <!-- 伏筆卡片網格 -->
+            <div id="clues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 由 JavaScript 動態渲染 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心演員陣容 -->
+    <section id="cast" class="py-16 bg-zinc-950/80 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-red-500 font-display tracking-widest text-sm uppercase">STARRING CAST</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">核心角色與演員介紹</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="cast-grid">
+                <!-- 由 JavaScript 動態渲染 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CRIMASTER 偵探排行榜互動區塊 -->
+    <section id="crimaster" class="py-16 border-t border-zinc-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-b from-zinc-900 to-zinc-950 border border-amber-500/30 rounded-2xl p-6 sm:p-8 shadow-xl">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-trophy text-amber-400 text-2xl"></i>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white font-display tracking-wide">CRIMASTER 世界名偵探排行榜</h3>
+                            <p class="text-xs text-zinc-400">即時同步犯罪大師 APP 積分榜單</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-full">ONLINE</span>
+                </div>
+
+                <div class="space-y-3" id="leaderboard-list">
+                    <!-- 排行榜項目 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-10 text-center text-zinc-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-zinc-300 font-bold mb-2">唐人街探案系列電影介紹專題網 (Detective Chinatown Universe)</p>
+            <p>本網頁僅供影迷交流與作品介紹使用，電影版權歸原製作公司所有。</p>
+        </div>
+    </footer>
+
+    <!-- 伏筆詳情與片段播放 Modal (彈出視窗) -->
+    <div id="clue-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-zinc-900/95 backdrop-blur px-6 py-4 border-b border-zinc-800 flex items-center justify-between z-10">
+                <div class="flex items-center gap-2">
+                    <span id="modal-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-red-600 text-white">第一部伏筆</span>
+                    <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-white">伏筆標題</h3>
+                </div>
+                <button id="close-modal-btn" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 space-y-6">
+                <!-- 媒體切換標籤 (關鍵劇照 / 片段解析影片) -->
+                <div class="flex gap-2">
+                    <button id="tab-photo-btn" class="px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-zinc-950 transition">
+                        <i class="fa-solid fa-image mr-1"></i> 關鍵畫面/劇照對比
+                    </button>
+                    <button id="tab-video-btn" class="px-4 py-2 rounded-lg text-sm font-bold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">
+                        <i class="fa-solid fa-circle-play mr-1"></i> 伏筆片段與解析影片
+                    </button>
+                </div>
+
+                <!-- 媒體展示區 -->
+                <div id="modal-media-container" class="rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800">
+                    <!-- 動態填入圖片或嵌入影片 -->
+                </div>
+
+                <!-- 文字深度解析 -->
+                <div class="bg-zinc-950/70 rounded-xl p-5 border border-zinc-800/80 space-y-3">
+                    <h4 class="text-amber-400 font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-lightbulb"></i> 偵探筆記：伏筆深度解析
+                    </h4>
+                    <p id="modal-description" class="text-zinc-300 text-sm sm:text-base leading-relaxed"></p>
+                    <div class="pt-3 border-t border-zinc-800/80">
+                        <span class="text-xs text-zinc-400 font-semibold">後續呼應：</span>
+                        <span id="modal-connection" class="text-xs text-red-400"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 預告片播放 Modal -->
+    <div id="trailer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+        <div class="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
+                <h3 id="trailer-modal-title" class="text-lg font-bold text-white">官方預告片</h3>
+                <button id="close-trailer-btn" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="aspect-video w-full bg-black" id="trailer-iframe-box">
+                <!-- 動態嵌入 YouTube 預告片 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 資料庫：系列電影各集資訊 (已更新真實 YouTube 預告與官方縮圖劇照)
+        // ==========================================
+        const moviesData = [
+            {
+                id: 'dc1',
+                tabTitle: '第一部：曼谷 (2015)',
+                title: '唐人街探案',
+                englishTitle: 'Detective Chinatown',
+                releaseDate: '2015年12月31日',
+                location: '泰國・曼谷',
+                duration: '136 分鐘',
+                boxOffice: '約 8.23 億人民幣',
+                rating: '豆瓣 7.7 / IMDb 6.7',
+                // 使用真實電影官方預告片高畫質封面圖，並備有 onerror 備援
+                poster: 'https://i.ytimg.com/vi/B79QnZOlc6w/maxresdefault.jpg',
+                fallbackPoster: 'https://placehold.co/800x450/18181b/f59e0b?text=唐人街探案+1%0A曼谷篇+(2015)',
+                trailerId: 'B79QnZOlc6w', // 《唐人街探案》HD官方預告 (鴻聯國際)
+                youtubeUrl: 'https://www.youtube.com/watch?v=B79QnZOlc6w',
+                synopsis: '天賦異稟的結巴少年「秦風」警校落榜，被姥姥送到泰國找遠房表舅「唐仁」散心。號稱「唐人街第一神探」的唐仁其實只是個猥瑣的市井小混混。不料，唐仁一夜之間淪為離奇黃金失竊案與殺人案的頭號嫌疑犯！兩人被迫在7天內躲避警方追捕與黑幫追殺，找出真正的幕後黑手。',
+                highlights: [
+                    '完美的「借刀殺人」與不在場證明詭計',
+                    '片尾少女思諾（張子楓 飾）的「詭異微笑」成為華語影史經典心理陰影',
+                    '正式引出「CRIMASTER 世界名偵探排行榜」概念'
+                ]
+            },
+            {
+                id: 'dc2',
+                tabTitle: '第二部：紐約 (2018)',
+                title: '唐人街探案 2',
+                englishTitle: 'Detective Chinatown 2',
+                releaseDate: '2018年2月16日（大年初一）',
+                location: '美國・紐約',
+                duration: '121 分鐘',
+                boxOffice: '約 33.97 億人民幣',
+                rating: '豆瓣 6.6 / IMDb 6.1',
+                poster: 'https://i.ytimg.com/vi/5-QuseUF3ow/maxresdefault.jpg',
+                fallbackPoster: 'https://placehold.co/800x450/18181b/ef4444?text=唐人街探案+2%0A紐約篇+(2018)',
+                trailerId: '5-QuseUF3ow', // 《唐人街探案2》Official Trailer
+                youtubeUrl: 'https://www.youtube.com/watch?v=5-QuseUF3ow',
+                synopsis: '唐仁為巨額獎金欺騙秦風到紐約參加「世界名偵探大賽」，卻發現這竟是紐約唐人街教父「七叔」為尋找殺孫真兇所設的局。兇手依照中國古老的「道家五行」接連犯案，各國頂尖偵探齊聚紐約展開破案競賽，而神秘的榜首「Q」也首度在暗處展現驚人實力。',
+                highlights: [
+                    '結合「道家五行風水」與「現代連環殺人」的龐大世界觀',
+                    '秦風利用「曼哈頓計量法」與「記憶宮殿」進行視覺化推理',
+                    '揭開榜首「Q」並非單一人物的重大線索'
+                ]
+            },
+            {
+                id: 'dc3',
+                tabTitle: '第三部：東京 (2021)',
+                title: '唐人街探案 3',
+                englishTitle: 'Detective Chinatown 3',
+                releaseDate: '2021年2月12日（大年初一）',
+                location: '日本・東京',
+                duration: '136 分鐘',
+                boxOffice: '約 45.23 億人民幣',
+                rating: '豆瓣 5.3 / IMDb 5.6',
+                poster: 'https://i.ytimg.com/vi/Q3yHJuRkfUI/maxresdefault.jpg',
+                fallbackPoster: 'https://placehold.co/800x450/18181b/38bdf8?text=唐人街探案+3%0A東京篇+(2021)',
+                trailerId: 'Q3yHJuRkfUI', // Detective Chinatown 3 Official Trailer (Warner Bros.)
+                youtubeUrl: 'https://www.youtube.com/watch?v=Q3yHJuRkfUI',
+                synopsis: '繼曼谷、紐約之後，東京再發離奇大案！唐人街神探唐仁、秦風受日本偵探「野田昊」之邀前往東京，調查黑幫老大渡邊勝在密室中被殺的懸案。隨著「CRIMASTER」排行榜前幾名偵探紛紛現身，亞洲最強偵探團正式集結，而神秘組織「Q」也向秦風發出了入會邀請考驗。',
+                highlights: [
+                    '全片採用 IMAX 攝影機拍攝，呈現東京澀谷與秋葉原大場面',
+                    '中日泰三國全明星陣容（妻夫木聰、長澤雅美、托尼賈）集結',
+                    '神秘組織「Q」的圓桌成員首度露面，包含劉德華驚喜客串'
+                ]
+            },
+            {
+                id: 'dc1900',
+                tabTitle: '前傳：唐探1900 (2025)',
+                title: '唐探 1900',
+                englishTitle: 'Detective Chinatown 1900',
+                releaseDate: '2025年1月29日（大年初一）',
+                location: '美國・1900年舊金山',
+                duration: '136 分鐘',
+                boxOffice: '約 36 億人民幣',
+                rating: '豆瓣 6.5 / 賀歲檔熱門',
+                poster: 'https://i.ytimg.com/vi/_wFjUgSxSmk/maxresdefault.jpg',
+                fallbackPoster: 'https://placehold.co/800x450/271c19/fbbf24?text=唐探+1900%0A舊金山起源+(2025)',
+                trailerId: '_wFjUgSxSmk', // 《唐探1900》Official Trailer 正式預告片
+                youtubeUrl: 'https://www.youtube.com/watch?v=_wFjUgSxSmk',
+                synopsis: '時間倒回 1900 年的美國舊金山唐人街！一位白人女子在唐人街被害，嫌疑人竟是一名華人青年，引發社會強烈排華風波，唐人街面臨被取締的危機。中醫「秦福」（劉昊然 飾）與華人印第安獵人「阿鬼」（王寶強 飾）陰差陽錯組成搭檔，在時代洪流中抽絲剝繭尋找真相。',
+                highlights: [
+                    '系列前傳宇宙開啟，探索「唐人街」與「探案」精神的百年起源',
+                    '周潤發重磅加盟飾演唐人街堂主白軒齡，氣場十足',
+                    '融合歷史家國情懷與喜劇本格推理，口碑強勢回升'
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. 資料庫：伏筆與彩蛋解析 (已更新真實解析影片 YT 連結與關鍵畫面)
+        // ==========================================
+        const cluesData = [
+            {
+                id: 'clue-1',
+                movie: '1',
+                badge: '唐探 1 終極伏筆',
+                title: '思諾的「詭異微笑」與摺紙立起來的真相',
+                summary: '看似無辜的受害者養女思諾，其實才是整起完美犯罪的幕後策劃者。',
+                image: 'https://i.ytimg.com/vi/7u_4FH5rXas/hqdefault.jpg',
+                fallbackImage: 'https://placehold.co/800x450/18181b/ef4444?text=【關鍵畫面】病床上思諾從詭笑瞬間切換回純真表情',
+                videoEmbed: 'https://www.youtube.com/embed/7u_4FH5rXas',
+                youtubeUrl: 'https://www.youtube.com/watch?v=7u_4FH5rXas',
+                description: '在第一部結尾，秦風突然想通一切，回到醫院質問思諾。思諾原本露出令人毛骨悚然的邪惡微笑，但在聽到腳步聲的瞬間切換回無辜少女的表情。她利用養父李對自己的畸形愛意，故意在日記裡寫下自己被頌帕兒子騷擾，借養父的手殺死頌帕兒子，再引導警方懷疑唐仁。片頭「一張紙如何立起來（對折）」正是暗示思諾與養父「一體兩面」的共犯結構。',
+                connection: '思諾在《唐探3》再度回歸，並協助秦風破解密室謎題，暗示她極可能也是「Q」組織關注的高智商天才。'
+            },
+            {
+                id: 'clue-2',
+                movie: '2',
+                badge: '唐探 2 身份反轉',
+                title: '宋義的「順風車」與「當你凝視深淵」',
+                summary: '表面怯懦的華人導遊宋義，其實是利用連環殺人案進行「完美復仇」的高手。',
+                image: 'https://i.ytimg.com/vi/alica3H5tb8/hqdefault.jpg',
+                fallbackImage: 'https://placehold.co/800x450/18181b/f59e0b?text=【關鍵畫面】宋義在雨中露出深不可測的眼神',
+                videoEmbed: 'https://www.youtube.com/embed/alica3H5tb8',
+                youtubeUrl: 'https://www.youtube.com/watch?v=alica3H5tb8',
+                description: '肖央飾演的宋義在第二部中看似被動捲入案件，實則全程掌控節奏。他發現真兇陸國富（也是人口販賣集團首腦、害死他妹妹的兇手）正在按五行殺人，於是巧妙「搭順風車」，以同樣手法殺死陸國富並嫁禍給他。結尾他對秦風說出尼采名言：「當你凝視深淵的時候，深淵也在凝視著你」，直指秦風內心對「完成一次完美犯罪」的渴望。',
+                connection: '宋義一度被懷疑是「Q」，但後續證實他並非 Q，而是替 Q 傳遞訊息或與 Q 有過交集的神秘人物。'
+            },
+            {
+                id: 'clue-3',
+                movie: '3',
+                badge: '唐探 3 宇宙核心',
+                title: '神秘組織「Q」的圓桌會議與劉德華現身',
+                summary: '「Q」不是一個人，而是一個由全球頂尖高智商罪犯與偵探組成的秘密組織！',
+                image: 'https://i.ytimg.com/vi/zBjeYUZqdc4/hqdefault.jpg',
+                fallbackImage: 'https://placehold.co/800x450/18181b/38bdf8?text=【關鍵畫面】東京高塔圓桌會議・Q組織成員集結',
+                videoEmbed: 'https://www.youtube.com/embed/zBjeYUZqdc4',
+                youtubeUrl: 'https://www.youtube.com/watch?v=zBjeYUZqdc4',
+                description: '《唐探3》片尾揭曉了貫穿前三部的最大懸念：CRIMASTER 排行榜第一名的「Q」其實是一個龐大的精英組織。成員包含思諾（張子楓）、田中直己（淺野忠信）、IVI（文詠珊），以及壓軸轉身登場的神秘領袖（劉德華 飾）。他們在東京刻意製造難題考驗秦風，目的是拉攏擁有「善惡一念之間」特質的秦風加入。',
+                connection: '這場圓桌會議正式為未來的《唐人街探案4》（預計倫敦篇）鋪平了正邪對決的主線劇情。'
+            },
+            {
+                id: 'clue-4',
+                movie: '1',
+                badge: '唐探 1 人物動機',
+                title: '秦風為何報考刑警學院？「我想完成一次完美犯罪」',
+                summary: '主角秦風的黑暗面伏筆，從第一部面試時就已經埋下種子。',
+                image: 'https://i.ytimg.com/vi/Q0_fqtjUqns/hqdefault.jpg',
+                fallbackImage: 'https://placehold.co/800x450/18181b/a855f7?text=【關鍵畫面】警校面試官震驚看著說出「完美犯罪」的秦風',
+                videoEmbed: 'https://www.youtube.com/embed/Q0_fqtjUqns',
+                youtubeUrl: 'https://www.youtube.com/watch?v=Q0_fqtjUqns',
+                description: '在《唐探1》開場面試中，考官問秦風為什麼要考刑警學院，秦風結結巴巴地說：「我……我想完成一次……完美犯罪。」這句話並非玩笑，因為他的父親當年因搶劫案被捕，秦風一直想證明父親是被冤枉的，同時他極高的智商讓他對「犯罪美學」充滿好奇。這也是為什麼唐仁始終像一束陽光般拉住他，不讓他墮入黑暗。',
+                connection: '貫穿全系列的核心主題：「善與惡的平衡」，沒有唐仁的秦風，很可能就會變成下一個 Q。'
+            }
+        ];
+
+        // ==========================================
+        // 3. 資料庫：主要演員與偵探排行榜 (已更新真實演員照片與備援)
+        // ==========================================
+        const castData = [
+            {
+                name: '王寶強',
+                role: '飾 唐仁 / 阿鬼',
+                rank: 'CRIMASTER 搭檔',
+                desc: '自稱「唐人街第一神探」，表面貪財好色、誇張浮誇，實則精通風水八卦與莫家拳，總能在關鍵時刻給秦風靈感與溫暖。',
+                avatar: 'https://i.ytimg.com/vi/Q0_fqtjUqns/mqdefault.jpg',
+                fallbackAvatar: 'https://placehold.co/400x400/27272a/f59e0b?text=王寶強%0A(唐仁)'
+            },
+            {
+                name: '劉昊然',
+                role: '飾 秦風 / 秦福',
+                rank: 'RANK #2',
+                desc: '擁有超強記憶力「記憶宮殿」與側寫推理能力的天才少年，說話會結巴，內心游走於善惡邊緣，是唐探宇宙的推理大腦。',
+                avatar: 'https://i.ytimg.com/vi/_wFjUgSxSmk/mqdefault.jpg',
+                fallbackAvatar: 'https://placehold.co/400x400/27272a/38bdf8?text=劉昊然%0A(秦風)'
+            },
+            {
+                name: '妻夫木聰',
+                role: '飾 野田昊',
+                rank: 'RANK #3',
+                desc: '中日混血的日本富豪偵探，自戀愛美、出手闊綽，與秦風在第二部不打不相識，是第三部東京案的關鍵委託人。',
+                avatar: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Satoshi_Tsumabuki_Cannes_2015.jpg/440px-Satoshi_Tsumabuki_Cannes_2015.jpg',
+                fallbackAvatar: 'https://placehold.co/400x400/27272a/ef4444?text=妻夫木聰%0A(野田昊)'
+            },
+            {
+                name: '張子楓',
+                role: '飾 思諾',
+                rank: '組織「Q」成員',
+                desc: '表面文靜柔弱的少女，實則擁有超高智商與冷靜心理素質。第一部的「微笑」成為經典，第三部確認為神秘組織 Q 成員。',
+                avatar: 'https://i.ytimg.com/vi/g6qKdEOYMSQ/mqdefault.jpg',
+                fallbackAvatar: 'https://placehold.co/400x400/27272a/a855f7?text=張子楓%0A(思諾)'
+            }
+        ];
+
+        const leaderboardData = [
+            { rank: 1, name: 'Q (神秘組織)', country: '未知', score: '99,999 PT', status: '極度危險・集體帳號', highlight: true },
+            { rank: 2, name: '秦風 (Qin Feng)', country: '中國', score: '8,450 PT', status: '唐人街神探組合', highlight: false },
+            { rank: 3, name: '野田昊 (Noda Hiroshi)', country: '日本', score: '8,320 PT', status: '東京首富偵探', highlight: false },
+            { rank: 4, name: '林默 (Lin Mo)', country: '泰國', score: '7,980 PT', status: '網劇《唐探》主角・唐仁徒弟', highlight: false },
+            { rank: 5, name: 'Kiko', country: '香港', score: '7,650 PT', status: '頂級天才女駭客', highlight: false }
+        ];
+
+        // ==========================================
+        // 4. DOM 渲染與互動邏輯
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const movieTabsContainer = document.getElementById('movie-tabs');
+            const movieDetailContainer = document.getElementById('movie-detail-container');
+            const cluesGrid = document.getElementById('clues-grid');
+            const castGrid = document.getElementById('cast-grid');
+            const leaderboardList = document.getElementById('leaderboard-list');
+
+            // 手機版選單切換
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // 渲染電影集數標籤與預設第一部
+            function renderMovieTabs(activeIndex = 0) {
+                movieTabsContainer.innerHTML = moviesData.map((movie, index) => `
+                    <button onclick="selectMovie(${index})" 
+                        class="px-4 py-2 rounded-xl text-sm font-bold transition ${
+                            index === activeIndex 
+                            ? 'bg-red-600 text-white shadow-lg shadow-red-600/30' 
+                            : 'bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 border border-zinc-800'
+                        }">
+                        ${movie.tabTitle}
+                    </button>
+                `).join('');
+            }
+
+            window.selectMovie = function(index) {
+                renderMovieTabs(index);
+                const movie = moviesData[index];
+                movieDetailContainer.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <!-- 左側劇照縮圖與預告片按鈕 -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <div onclick="openTrailer('${movie.title}', '${movie.trailerId}', '${movie.youtubeUrl}')" 
+                                class="relative rounded-xl overflow-hidden border border-zinc-700 shadow-xl group cursor-pointer aspect-video bg-zinc-950">
+                                <img src="${movie.poster}" 
+                                     onerror="this.onerror=null;this.src='${movie.fallbackPoster}';" 
+                                     alt="${movie.title}" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition flex items-center justify-center">
+                                    <div class="w-14 h-14 rounded-full bg-red-600/95 text-white flex items-center justify-center shadow-lg shadow-red-600/50 group-hover:scale-110 transition">
+                                        <i class="fa-solid fa-play text-xl ml-1"></i>
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex items-end justify-between p-4">
+                                    <span class="text-xs font-bold px-2.5 py-1 rounded bg-amber-500 text-zinc-950">
+                                        <i class="fa-solid fa-location-dot mr-1"></i>${movie.location}
+                                    </span>
+                                    <span class="text-xs text-zinc-200 font-medium bg-black/60 px-2 py-1 rounded">
+                                        點擊播放預告
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <button onclick="openTrailer('${movie.title}', '${movie.trailerId}', '${movie.youtubeUrl}')" 
+                                    class="py-3 px-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold flex items-center justify-center gap-2 shadow-lg transition transform active:scale-95 text-sm">
+                                    <i class="fa-brands fa-youtube text-lg"></i> 站內播放預告
+                                </button>
+                                <a href="${movie.youtubeUrl}" target="_blank" rel="noopener noreferrer"
+                                    class="py-3 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-amber-400 font-bold flex items-center justify-center gap-2 transition text-sm">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> 前往 YouTube
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 右側詳細資料與劇情簡介 -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div>
+                                <p class="text-amber-400 font-display tracking-widest text-sm uppercase">${movie.englishTitle}</p>
+                                <h3 class="text-3xl sm:text-4xl font-black text-white mt-1">${movie.title}</h3>
+                            </div>
+
+                            <!-- 關鍵數據網格 -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl">
+                                    <span class="text-xs text-zinc-400 block">上映日期</span>
+                                    <span class="text-sm font-bold text-white mt-1 block">${movie.releaseDate}</span>
+                                </div>
+                                <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl">
+                                    <span class="text-xs text-zinc-400 block">案發地點</span>
+                                    <span class="text-sm font-bold text-amber-400 mt-1 block">${movie.location}</span>
+                                </div>
+                                <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl">
+                                    <span class="text-xs text-zinc-400 block">片長 / 票房</span>
+                                    <span class="text-sm font-bold text-white mt-1 block">${movie.boxOffice}</span>
+                                </div>
+                                <div class="bg-zinc-900/90 border border-zinc-800 p-3.5 rounded-xl">
+                                    <span class="text-xs text-zinc-400 block">口碑評價</span>
+                                    <span class="text-sm font-bold text-emerald-400 mt-1 block">${movie.rating}</span>
+                                </div>
+                            </div>
+
+                            <!-- 簡短內容說明 -->
+                            <div class="space-y-2">
+                                <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-file-lines text-red-500"></i> 案件劇情簡介
+                                </h4>
+                                <p class="text-zinc-300 leading-relaxed text-sm sm:text-base bg-zinc-900/50 p-4 rounded-xl border border-zinc-800/80">
+                                    ${movie.synopsis}
+                                </p>
+                            </div>
+
+                            <!-- 本集看點 -->
+                            <div class="space-y-3">
+                                <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-magnifying-glass-plus text-amber-400"></i> 核心看點與推理要素
+                                </h4>
+                                <ul class="space-y-2">
+                                    ${movie.highlights.map(item => `
+                                        <li class="flex items-start gap-2.5 text-sm text-zinc-300">
+                                            <i class="fa-solid fa-check-circle text-red-500 mt-1"></i>
+                                            <span>${item}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+
+            // 渲染伏筆與彩蛋卡片
+            function renderClues(filter = 'all') {
+                const filtered = filter === 'all' ? cluesData : cluesData.filter(c => c.movie === filter);
+                cluesGrid.innerHTML = filtered.map(clue => `
+                    <div class="bg-chinatown-card border border-zinc-800 hover:border-red-500/60 rounded-2xl overflow-hidden flex flex-col justify-between transition group shadow-lg">
+                        <div>
+                            <div onclick="openClueModal('${clue.id}')" class="relative overflow-hidden aspect-video bg-zinc-950 cursor-pointer">
+                                <img src="${clue.image}" 
+                                     onerror="this.onerror=null;this.src='${clue.fallbackImage}';" 
+                                     alt="${clue.title}" 
+                                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md text-xs font-bold bg-red-600/95 text-white shadow">
+                                    ${clue.badge}
+                                </span>
+                                <span class="absolute bottom-3 right-3 px-2 py-1 rounded bg-black/75 text-zinc-200 text-xs flex items-center gap-1">
+                                    <i class="fa-brands fa-youtube text-red-500"></i> 含解析影片
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="text-lg font-bold text-white group-hover:text-amber-400 transition mb-2">${clue.title}</h3>
+                                <p class="text-zinc-400 text-sm line-clamp-3 leading-relaxed">${clue.summary}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2">
+                            <button onclick="openClueModal('${clue.id}')" 
+                                class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-red-600 text-zinc-200 hover:text-white border border-zinc-700 hover:border-red-500 text-sm font-bold transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-folder-open"></i> 檢視劇照、YT 影片與解析
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 伏筆篩選按鈕事件
+            document.querySelectorAll('.clue-filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.clue-filter-btn').forEach(b => {
+                        b.classList.remove('bg-amber-500', 'text-zinc-950', 'font-bold');
+                        b.classList.add('bg-zinc-900', 'text-zinc-300');
+                    });
+                    e.target.classList.remove('bg-zinc-900', 'text-zinc-300');
+                    e.target.classList.add('bg-amber-500', 'text-zinc-950', 'font-bold');
+                    renderClues(e.target.dataset.filter);
+                });
+            });
+
+            // 渲染演員卡片
+            castGrid.innerHTML = castData.map(actor => `
+                <div class="bg-chinatown-card border border-zinc-800 rounded-2xl p-5 hover:border-amber-500/40 transition">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="${actor.avatar}" 
+                             onerror="this.onerror=null;this.src='${actor.fallbackAvatar}';" 
+                             alt="${actor.name}" 
+                             class="w-16 h-16 rounded-xl object-cover border border-zinc-700 bg-zinc-900">
+                        <div>
+                            <span class="text-xs font-display text-amber-400 tracking-wider block">${actor.rank}</span>
+                            <h3 class="text-lg font-bold text-white">${actor.name}</h3>
+                            <span class="text-xs text-zinc-400">${actor.role}</span>
+                        </div>
+                    </div>
+                    <p class="text-zinc-400 text-sm leading-relaxed">${actor.desc}</p>
+                </div>
+            `).join('');
+
+            // 渲染 CRIMASTER 排行榜
+            leaderboardList.innerHTML = leaderboardData.map(item => `
+                <div class="flex items-center justify-between p-3.5 rounded-xl border ${
+                    item.highlight 
+                    ? 'bg-red-950/30 border-red-600/50' 
+                    : 'bg-zinc-900/70 border-zinc-800/80'
+                }">
+                    <div class="flex items-center gap-4">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center font-display font-bold text-sm ${
+                            item.rank === 1 ? 'bg-red-600 text-white' : 
+                            item.rank === 2 ? 'bg-amber-500 text-zinc-950' : 
+                            item.rank === 3 ? 'bg-zinc-300 text-zinc-950' : 'bg-zinc-800 text-zinc-400'
+                        }">
+                            #${item.rank}
+                        </span>
+                        <div>
+                            <div class="font-bold text-white text-sm sm:text-base flex items-center gap-2">
+                                ${item.name}
+                                <span class="text-xs font-normal text-zinc-400 hidden sm:inline">(${item.country})</span>
+                            </div>
+                            <div class="text-xs text-zinc-400">${item.status}</div>
+                        </div>
+                    </div>
+                    <div class="font-display font-bold text-amber-400 text-sm sm:text-base">
+                        ${item.score}
+                    </div>
+                </div>
+            `).join('');
+
+            // 初始化頁面預設內容
+            selectMovie(0);
+            renderClues('all');
+        });
+
+        // ==========================================
+        // 5. Modal 彈出視窗控制邏輯 (伏筆解析 & 預告片)
+        // ==========================================
+        let currentClue = null;
+
+        window.openClueModal = function(clueId) {
+            currentClue = cluesData.find(c => c.id === clueId);
+            if (!currentClue) return;
+
+            document.getElementById('modal-badge').textContent = currentClue.badge;
+            document.getElementById('modal-title').textContent = currentClue.title;
+            document.getElementById('modal-description').textContent = currentClue.description;
+            document.getElementById('modal-connection').textContent = currentClue.connection;
+
+            // 預設顯示關鍵畫面照片
+            switchClueMedia('photo');
+
+            const modal = document.getElementById('clue-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        function switchClueMedia(type) {
+            const container = document.getElementById('modal-media-container');
+            const photoBtn = document.getElementById('tab-photo-btn');
+            const videoBtn = document.getElementById('tab-video-btn');
+
+            if (type === 'photo') {
+                photoBtn.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-zinc-950 transition';
+                videoBtn.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition';
+                container.innerHTML = `
+                    <img src="${currentClue.image}" 
+                         onerror="this.onerror=null;this.src='${currentClue.fallbackImage}';" 
+                         alt="${currentClue.title}" 
+                         class="w-full h-auto max-h-[420px] object-cover">
+                `;
+            } else {
+                videoBtn.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-red-600 text-white transition';
+                photoBtn.className = 'px-4 py-2 rounded-lg text-sm font-bold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition';
+                container.innerHTML = `
+                    <div class="aspect-video w-full">
+                        <iframe class="w-full h-full" src="${currentClue.videoEmbed}" title="伏筆片段解析" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="p-3 bg-zinc-900 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
+                        <span>若無法於內嵌視窗播放，可點擊右側按鈕直接開啟：</span>
+                        <a href="${currentClue.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline font-bold flex items-center gap-1">
+                            <i class="fa-brands fa-youtube text-red-500"></i> 在 YouTube 觀看
+                        </a>
+                    </div>
+                `;
+            }
+        }
+
+        document.getElementById('tab-photo-btn').addEventListener('click', () => switchClueMedia('photo'));
+        document.getElementById('tab-video-btn').addEventListener('click', () => switchClueMedia('video'));
+
+        document.getElementById('close-modal-btn').addEventListener('click', () => {
+            const modal = document.getElementById('clue-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('modal-media-container').innerHTML = ''; // 停止影片播放
+        });
+
+        // 預告片 Modal 控制
+        window.openTrailer = function(title, videoId, youtubeUrl) {
+            document.getElementById('trailer-modal-title').textContent = `${title} — 官方預告片`;
+            document.getElementById('trailer-iframe-box').innerHTML = `
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/${videoId}?autoplay=1" title="${title} 預告片" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            `;
+            const modal = document.getElementById('trailer-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        document.getElementById('close-trailer-btn').addEventListener('click', () => {
+            const modal = document.getElementById('trailer-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('trailer-iframe-box').innerHTML = '';
+        });
+    </script>
+</body>
+</html>
